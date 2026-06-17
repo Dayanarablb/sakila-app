@@ -1,0 +1,293 @@
+@model IEnumerable<SakilaApp.Models.Film>
+
+@{
+    ViewData["Title"] = "Retos de Consulta LINQ";
+    int activeChallenge = ViewData["ActiveChallenge"] as int? ?? 1;
+    int totalCount = ViewData["TotalCount"] as int? ?? 0;
+}
+
+<h1 class="text-orange fw-bold mb-3"><i class="bi bi-lightning-charge-fill me-2"></i>Retos de Consulta LINQ</h1>
+<p class="text-muted mb-4">Esta sección demuestra la resolución interactiva de 5 retos de consulta seleccionados del taller usando Entity Framework Core y LINQ, con su traducción a SQL y sus resultados en tiempo real.</p>
+
+<!--<div class="row">
+    
+    <div class="col-md-3 mb-4">
+        <div class="card card-premium shadow-sm">
+            <div class="card-header bg-orange text-white fw-bold">
+                <i class="bi bi-list-task me-1"></i> Selecciona un Reto
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="@Url.Action("Index", new { activeChallenge = 1 })" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between @(activeChallenge == 1 ? "bg-orange-light text-orange fw-bold" : "")">
+                    <span>Reto 1: Duración 90-120 min</span>
+                    <i class="bi bi-chevron-right text-orange"></i>
+                </a>
+                <a href="@Url.Action("Index", new { activeChallenge = 2 })" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between @(activeChallenge == 2 ? "bg-orange-light text-orange fw-bold" : "")">
+                    <span>Reto 2: Películas más largas</span>
+                    <i class="bi bi-chevron-right text-orange"></i>
+                </a>
+                <a href="@Url.Action("Index", new { activeChallenge = 3 })" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between @(activeChallenge == 3 ? "bg-orange-light text-orange fw-bold" : "")">
+                    <span>Reto 3: Título por palabra</span>
+                    <i class="bi bi-chevron-right text-orange"></i>
+                </a>
+                <a href="@Url.Action("Index", new { activeChallenge = 13 })" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between @(activeChallenge == 13 ? "bg-orange-light text-orange fw-bold" : "")">
+                    <span>Reto 13: Costo de Alquiler</span>
+                    <i class="bi bi-chevron-right text-orange"></i>
+                </a>
+                <a href="@Url.Action("Index", new { activeChallenge = 14 })" class="list-group-item list-group-item-action d-flex align-items-center justify-content-between @(activeChallenge == 14 ? "bg-orange-light text-orange fw-bold" : "")">
+                    <span>Reto 14: Filtro doble</span>
+                    <i class="bi bi-chevron-right text-orange"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-9">
+        <div class="card card-premium mb-4">
+            <div class="card-body p-4">
+                @if (activeChallenge == 1)
+                {
+                    <h3 class="text-orange fw-bold"><i class="bi bi-hourglass-split me-2"></i>Reto 1: Películas entre 90 y 120 minutos</h3>
+                    <p class="lead"><strong>Enunciado:</strong> Mostrar las películas cuya duración esté entre 90 y 120 minutos.</p>
+                    
+                    <div class="row g-3 my-3">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-code-slash me-1"></i> Código LINQ (C#)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+var films = await _context.Films
+    .Where(f => f.Length &gt;= 90 &amp;&amp; f.Length &lt;= 120)
+    .OrderBy(f => f.Length)
+    .ToListAsync();
+                                </pre>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-database me-1"></i> SQL Equivalente (PostgreSQL)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+SELECT film_id, title, description, length, rental_rate 
+FROM film 
+WHERE length &gt;= 90 AND length &lt;= 120 
+ORDER BY length;
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Explicación:</strong> Se utiliza el operador de filtrado <code>Where</code> con una expresión condicional booleana para definir el rango cerrado. Luego se aplica <code>OrderBy</code> para ordenar de manera ascendente por la duración (<code>Length</code>).</p>
+                }
+                else if (activeChallenge == 2)
+                {
+                    <h3 class="text-orange fw-bold"><i class="bi bi-award-fill me-2"></i>Reto 2: Las 10 películas más largas</h3>
+                    <p class="lead"><strong>Enunciado:</strong> Mostrar las 10 películas más largas ordenadas de mayor a menor duración.</p>
+
+                    <div class="row g-3 my-3">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-code-slash me-1"></i> Código LINQ (C#)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+var films = await _context.Films
+    .OrderByDescending(f => f.Length)
+    .Take(10)
+    .ToListAsync();
+                                </pre>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-database me-1"></i> SQL Equivalente (PostgreSQL)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+SELECT film_id, title, length 
+FROM film 
+ORDER BY length DESC 
+LIMIT 10;
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Explicación:</strong> Se ordena el conjunto de datos de forma descendente usando <code>OrderByDescending</code> según el campo <code>Length</code>. Seguidamente, se emplea el método de paginación/selección <code>Take(10)</code> para limitar el número de registros devueltos a exactamente los 10 primeros.</p>
+                }
+                else if (activeChallenge == 3)
+                {
+                    <h3 class="text-orange fw-bold"><i class="bi bi-input-cursor-text me-2"></i>Reto 3: Búsqueda de películas por título</h3>
+                    <p class="lead"><strong>Enunciado:</strong> Mostrar películas cuyo título contenga una palabra ingresada.</p>
+
+                    <form method="get" class="row g-2 align-items-center my-3 p-3 bg-orange-light border border-warning-subtle rounded">
+                        <input type="hidden" name="activeChallenge" value="3" />
+                        <div class="col-auto">
+                            <span class="fw-bold text-orange">Probar interactivo:</span>
+                        </div>
+                        <div class="col-md-5">
+                            <input type="text" name="searchWord" class="form-control form-control-sm" placeholder="Ingrese palabra..." value="@ViewData["SearchWord"]" />
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-orange btn-sm">Ejecutar LINQ</button>
+                        </div>
+                    </form>
+
+                    <div class="row g-3 my-3">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-code-slash me-1"></i> Código LINQ (C#)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+string search = "@ViewData["SearchWord"]";
+var films = await _context.Films
+    .Where(f =&gt; EF.Functions.ILike(f.Title, $"%{search}%"))
+    .ToListAsync();
+                                </pre>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-database me-1"></i> SQL Equivalente (PostgreSQL)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+SELECT film_id, title, description 
+FROM film 
+WHERE title ILIKE '%@ViewData["SearchWord"]%';
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Explicación:</strong> Se implementa una consulta condicional utilizando el proveedor <code>EF.Functions.ILike</code> para realizar una búsqueda textual comodín que ignora mayúsculas y minúsculas (insensible a la capitalización), traduciéndose en el operador nativo <code>ILIKE</code> de PostgreSQL.</p>
+                }
+                else if (activeChallenge == 13)
+                {
+                    <h3 class="text-orange fw-bold"><i class="bi bi-cash-coin me-2"></i>Reto 13: Películas con costo de alquiler mayor a un valor</h3>
+                    <p class="lead"><strong>Enunciado:</strong> Mostrar películas con costo de alquiler (rental rate) mayor a un valor determinado.</p>
+
+                    <form method="get" class="row g-2 align-items-center my-3 p-3 bg-orange-light border border-warning-subtle rounded">
+                        <input type="hidden" name="activeChallenge" value="13" />
+                        <div class="col-auto">
+                            <span class="fw-bold text-orange">Probar interactivo (Valor $):</span>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" step="0.01" name="rateThreshold" class="form-control form-control-sm" value="@ViewData["RateThreshold"]" />
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-orange btn-sm">Ejecutar LINQ</button>
+                        </div>
+                    </form>
+
+                    <div class="row g-3 my-3">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-code-slash me-1"></i> Código LINQ (C#)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+decimal threshold = @ViewData["RateThreshold"]m;
+var films = await _context.Films
+    .Where(f =&gt; f.RentalRate &gt; threshold)
+    .OrderBy(f =&gt; f.RentalRate)
+    .ToListAsync();
+                                </pre>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-database me-1"></i> SQL Equivalente (PostgreSQL)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+SELECT film_id, title, rental_rate 
+FROM film 
+WHERE rental_rate &gt; @ViewData["RateThreshold"] 
+ORDER BY rental_rate;
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Explicación:</strong> Filtra las entidades usando <code>Where</code> donde el campo decimal <code>RentalRate</code> supera el valor de umbral recibido como parámetro, ordenando de forma ascendente los resultados obtenidos.</p>
+                }
+                else if (activeChallenge == 14)
+                {
+                    <h3 class="text-orange fw-bold"><i class="bi bi-funnel-fill me-2"></i>Reto 14: Filtro combinado de duración y costo</h3>
+                    <p class="lead"><strong>Enunciado:</strong> Mostrar películas con duración mayor a 100 minutos y costo de alquiler menor a un valor determinado.</p>
+
+                    <form method="get" class="row g-2 align-items-center my-3 p-3 bg-orange-light border border-warning-subtle rounded">
+                        <input type="hidden" name="activeChallenge" value="14" />
+                        <div class="col-auto">
+                            <span class="fw-bold text-orange">Probar interactivo (Costo menor a $):</span>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="number" step="0.01" name="maxRentalRate" class="form-control form-control-sm" value="@ViewData["MaxRentalRate"]" />
+                        </div>
+                        <div class="col-auto">
+                            <button type="submit" class="btn btn-orange btn-sm">Ejecutar LINQ</button>
+                        </div>
+                    </form>
+
+                    <div class="row g-3 my-3">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-code-slash me-1"></i> Código LINQ (C#)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+decimal maxRate = @ViewData["MaxRentalRate"]m;
+var films = await _context.Films
+    .Where(f =&gt; f.Length &gt; 100 &amp;&amp; f.RentalRate &lt; maxRate)
+    .ToListAsync();
+                                </pre>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <h6 class="text-orange fw-bold"><i class="bi bi-database me-1"></i> SQL Equivalente (PostgreSQL)</h6>
+                                <pre class="mb-0 text-dark small" style="white-space: pre-wrap;">
+SELECT film_id, title, length, rental_rate 
+FROM film 
+WHERE length &gt; 100 AND rental_rate &lt; @ViewData["MaxRentalRate"];
+                                </pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Explicación:</strong> Se aplican simultáneamente dos filtros usando la operación lógica AND. El primero evalúa que el entero <code>Length</code> sea superior a 100 minutos y el segundo evalúa que el valor decimal <code>RentalRate</code> sea menor al costo estipulado.</p>
+                }
+            </div>
+        </div>
+
+        <div class="card card-premium">
+            <div class="card-header bg-orange text-white py-3 d-flex justify-content-between align-items-center">
+                <h5 class="m-0"><i class="bi bi-table me-2"></i> Resultados Obtenidos en Vivo</h5>
+                <span class="badge bg-light text-orange fw-bold">Coincidencias Totales: @totalCount (Mostrando máx. 20)</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th class="text-center">Duración</th>
+                            <th class="text-end">Costo Alquiler</th>
+                            <th class="text-end">Costo Reemplazo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle text-muted small">#@item.FilmId</td>
+                                    <td class="align-middle fw-semibold text-secondary">@item.Title</td>
+                                    <td class="text-center align-middle">
+                                        <span class="badge bg-light text-dark border">@item.Length min</span>
+                                    </td>
+                                    <td class="text-end align-middle fw-bold text-orange">$@item.RentalRate</td>
+                                    <td class="text-end align-middle text-muted">$@item.ReplacementCost</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    <i class="bi bi-exclamation-circle me-1"></i> La consulta no arrojó resultados.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>-->

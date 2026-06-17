@@ -1,0 +1,98 @@
+@model IEnumerable<SakilaApp.Models.Actor>
+
+@{
+    ViewData["Title"] = "Gestión de Actores";
+}
+
+<div class="row mb-4 align-items-center">
+    <div class="col">
+        <h1 class="text-orange fw-bold"><i class="bi bi-people-fill me-2"></i>Gestión de Actores</h1>
+        <p class="text-muted">Administración y consulta de los actores registrados en Sakila.</p>
+    </div>
+    <div class="col-auto">
+        <a asp-action="Create" class="btn btn-orange shadow-sm d-flex align-items-center">
+            <i class="bi bi-plus-lg me-2"></i> Agregar Nuevo Actor
+        </a>
+    </div>
+</div>
+
+<!-- Formulario de Búsqueda Interactiva -->
+<div class="card card-premium mb-4">
+    <div class="card-header card-header-orange py-3">
+        <h5 class="m-0 d-flex align-items-center"><i class="bi bi-funnel-fill me-2"></i> Filtros de Búsqueda</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-3">
+            <div class="col-md-9">
+                <div class="input-group">
+                    <span class="input-group-text bg-light text-secondary"><i class="bi bi-search"></i></span>
+                    <input type="text" name="searchString" class="form-control" placeholder="Buscar por nombre o apellido del actor..." value="@ViewData["CurrentFilter"]" />
+                </div>
+            </div>
+            <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-orange">Buscar Actor</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card card-premium">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-orange-header">
+                <tr>
+                    <th>
+                        <i class="bi bi-person-fill me-1"></i> @Html.DisplayNameFor(model => model.FirstName)
+                    </th>
+                    <th>
+                        <i class="bi bi-person-square me-1"></i> @Html.DisplayNameFor(model => model.LastName)
+                    </th>
+                    <th>
+                        <i class="bi bi-clock-history me-1"></i> @Html.DisplayNameFor(model => model.LastUpdate)
+                    </th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="align-middle fw-semibold text-secondary">
+                                @Html.DisplayFor(modelItem => item.FirstName)
+                            </td>
+                            <td class="align-middle fw-semibold text-secondary">
+                                @Html.DisplayFor(modelItem => item.LastName)
+                            </td>
+                            <td class="align-middle text-muted">
+                                @Html.DisplayFor(modelItem => item.LastUpdate)
+                            </td>
+                            <td class="text-center align-middle">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <a asp-action="Edit" asp-route-id="@item.ActorId" class="btn btn-outline-orange" title="Editar actor">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@item.ActorId" class="btn btn-outline-secondary" title="Detalles">
+                                        <i class="bi bi-eye-fill"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.ActorId" class="btn btn-outline-danger" title="Eliminar actor">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">
+                            <i class="bi bi-exclamation-circle me-1"></i> No se encontraron actores con el criterio de búsqueda.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

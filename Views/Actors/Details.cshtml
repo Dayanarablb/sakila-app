@@ -1,0 +1,50 @@
+@model SakilaApp.Models.Actor
+
+@{
+    ViewData["Title"] = "Detalles del Actor";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card card-premium shadow-sm">
+            <div class="card-header bg-orange text-white py-3">
+                <h4 class="m-0"><i class="bi bi-eye-fill me-2"></i> Detalles del Actor</h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-orange-light text-orange rounded-circle p-3 me-3" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-person-fill fs-2"></i>
+                    </div>
+                    <div>
+                        <h3 class="m-0 fw-bold text-secondary">@Model.FirstName @Model.LastName</h3>
+                        <span class="badge bg-orange text-white">ID de Actor: #@Model.ActorId</span>
+                    </div>
+                </div>
+
+                <hr class="text-orange opacity-25" />
+
+                <div class="row g-3">
+                    <div class="col-sm-4 fw-bold text-muted">Nombre:</div>
+                    <div class="col-sm-8 text-secondary">@Model.FirstName</div>
+
+                    <div class="col-sm-4 fw-bold text-muted">Apellido:</div>
+                    <div class="col-sm-8 text-secondary">@Model.LastName</div>
+
+                    <div class="col-sm-4 fw-bold text-muted">Última Actualización:</div>
+                    <div class="col-sm-8 text-secondary"><i class="bi bi-clock me-1 text-orange"></i> @Model.LastUpdate</div>
+                </div>
+
+                <hr class="text-orange opacity-25 mt-4" />
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver a la Lista
+                    </a>
+                    <a asp-action="Edit" asp-route-id="@Model.ActorId" class="btn btn-orange">
+                        <i class="bi bi-pencil-square"></i> Editar Actor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

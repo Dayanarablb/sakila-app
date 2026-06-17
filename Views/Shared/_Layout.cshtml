@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - SakilaApp</title>
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SakilaApp.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom shadow-sm mb-4">
+            <div class="container">
+                <a class="navbar-brand text-orange fw-bold d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-film me-2"></i> SakilaApp
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+                                <i class="bi bi-house-door-fill me-1 text-orange"></i> Inicio
+                            </a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link text-dark d-flex align-items-center" asp-area="" asp-controller="Actors" asp-action="Index">
+                                <i class="bi bi-person-badge-fill me-1 text-orange"></i> Actores
+                            </a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link text-dark d-flex align-items-center" asp-area="" asp-controller="Films" asp-action="Index">
+                                <i class="bi bi-camera-reels-fill me-1 text-orange"></i> Películas
+                            </a>
+                        </li>
+                        <li class="nav-item ms-2">
+                            <a class="nav-link text-dark d-flex align-items-center" asp-area="" asp-controller="Queries" asp-action="Index">
+                                <i class="bi bi-search-heart-fill me-1 text-orange"></i> Retos LINQ
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <partial name="_LoginPartial" />
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted bg-white py-3 mt-auto shadow-sm">
+        <div class="container text-center">
+            <span class="text-secondary">&copy; 2026 - <span class="text-orange fw-bold">SakilaApp</span> - Taller 2 Desarrollo Web Integración de Tecnologías</span>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

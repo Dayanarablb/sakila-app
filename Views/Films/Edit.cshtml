@@ -1,0 +1,105 @@
+@model SakilaApp.Models.Film
+
+@{
+    ViewData["Title"] = "Editar Película";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-premium shadow-sm">
+            <div class="card-header bg-orange text-white py-3">
+                <h4 class="m-0"><i class="bi bi-pencil-square me-2"></i> Editar Película</h4>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    <input type="hidden" asp-for="FilmId" />
+                    
+                    <div class="row g-3">
+                        <div class="col-md-12">
+                            <label asp-for="Title" class="form-label fw-bold text-secondary">Título</label>
+                            <input asp-for="Title" class="form-control" />
+                            <span asp-validation-for="Title" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="Description" class="form-label fw-bold text-secondary">Descripción</label>
+                            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                            <span asp-validation-for="Description" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="ReleaseYear" class="form-label fw-bold text-secondary">Año de Lanzamiento</label>
+                            <input asp-for="ReleaseYear" class="form-control" />
+                            <span asp-validation-for="ReleaseYear" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Length" class="form-label fw-bold text-secondary">Duración (Minutos)</label>
+                            <input asp-for="Length" class="form-control" />
+                            <span asp-validation-for="Length" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="RentalRate" class="form-label fw-bold text-secondary">Costo de Alquiler ($)</label>
+                            <input asp-for="RentalRate" class="form-control" />
+                            <span asp-validation-for="RentalRate" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="LanguageId" class="form-label fw-bold text-secondary">Idioma</label>
+                            <select asp-for="LanguageId" class="form-select" asp-items="ViewBag.LanguageId"></select>
+                            <span asp-validation-for="LanguageId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label asp-for="OriginalLanguageId" class="form-label fw-bold text-secondary">Idioma Original</label>
+                            <select asp-for="OriginalLanguageId" class="form-select" asp-items="ViewBag.OriginalLanguageId">
+                                <option value="">-- Seleccionar Idioma --</option>
+                            </select>
+                            <span asp-validation-for="OriginalLanguageId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="RentalDuration" class="form-label fw-bold text-secondary">Duración del Alquiler (Días)</label>
+                            <input asp-for="RentalDuration" class="form-control" />
+                            <span asp-validation-for="RentalDuration" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="ReplacementCost" class="form-label fw-bold text-secondary">Costo de Reemplazo ($)</label>
+                            <input asp-for="ReplacementCost" class="form-control" />
+                            <span asp-validation-for="ReplacementCost" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold text-secondary">Última Actualización</label>
+                            <input asp-for="LastUpdate" class="form-control" readonly />
+                        </div>
+
+                        <div class="col-md-12">
+                            <label asp-for="SpecialFeatures" class="form-label fw-bold text-secondary">Características Especiales</label>
+                            <input asp-for="SpecialFeatures" class="form-control" />
+                            <span asp-validation-for="SpecialFeatures" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <hr class="text-orange opacity-25 my-4" />
+
+                    <div class="d-flex justify-content-between align-items-center">
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left"></i> Volver a la Lista
+                        </a>
+                        <button type="submit" class="btn btn-orange">
+                            <i class="bi bi-save"></i> Guardar Cambios
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
