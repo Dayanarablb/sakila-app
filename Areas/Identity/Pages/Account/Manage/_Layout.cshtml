@@ -1,5 +1,5 @@
 ﻿@{
-    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout !=  null)
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout != null)
     {
         Layout = parentLayout.ToString();
     }
@@ -9,17 +9,61 @@
     }
 }
 
-<h1>Manage your account</h1>
+<style>
+    .manage-header {
+        background: white;
+        color: rgb(26, 25, 25);
+        padding: 40px 0;
+        margin-bottom: 35px;
+        border-radius: 0 0 20px 20px;
+    }
 
-<div>
-    <h2>Change your account settings</h2>
-    <hr />
-    <div class="row">
-        <div class="col-md-3">
-            <partial name="_ManageNav" />
-        </div>
-        <div class="col-md-9">
-            @RenderBody()
+    .manage-main-title {
+        font-size: 2.4rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .manage-subtitle {
+        font-size: 1.15rem;
+        opacity: 0.95;
+        font-weight: 400;
+    }
+
+    .manage-content {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+        padding: 35px;
+        min-height: 65vh;
+    }
+
+    /* Ajuste para botones y acentos naranjas suaves */
+    .btn-primary, .btn-orange {
+        background: linear-gradient(135deg, #ff8c00, #ffb347);
+        border: none;
+    }
+</style>
+
+<div class="manage-header text-center">
+    <div class="container">
+        <h1 class="manage-main-title">Gestión de Cuenta</h1>
+        <p class="manage-subtitle">Administra la configuración y seguridad de tu cuenta</p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="manage-content">
+        <h2 class="mb-4">Configuración de tu cuenta</h2>
+        <hr class="mb-4" />
+        
+        <div class="row">
+            <div class="col-md-3">
+                <partial name="_ManageNav" />
+            </div>
+            <div class="col-md-9">
+                @RenderBody()
+            </div>
         </div>
     </div>
 </div>

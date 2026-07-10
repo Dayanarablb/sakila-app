@@ -22,11 +22,12 @@ namespace SakilaApp.Controllers
             _context = context;
         }
 
+
         // GET: Actors
         // MODIFICACIÓN: Se añadió el parámetro 'searchString' para búsqueda interactiva de actores.
         // Se utiliza el operador LINQ 'Where' y 'Contains' para filtrar por nombre o apellido.
         // También se ordena ascendentemente por 'FirstName' con 'OrderBy'.
-        public async Task<IActionResult> Index(string searchString)
+        /*public async Task<IActionResult> Index(string searchString)
         {
             // Inicializar la consulta de actores usando EF Core
             var actorsQuery = _context.Actors.AsQueryable();
@@ -46,6 +47,18 @@ namespace SakilaApp.Controllers
 
             // Retornar la lista final
             return View(await actorsQuery.ToListAsync());
+        }*/
+
+        public async Task<IActionResult> Index()
+        {
+            // Ejercicio 11: Mostrar los 5 actores siguientes después del primero, ordenados por apellido.
+            
+            var ex11 = await _context.Actors
+                .OrderBy(a => a.LastName)
+                .Skip(1) // Omite el primero (salta el registro 1)
+                .Take(5)
+                .ToListAsync();
+                return View(ex11);
         }
 
         // GET: Actors/Details/5

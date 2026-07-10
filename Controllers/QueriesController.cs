@@ -6,11 +6,13 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SakilaApp.Data;
 using SakilaApp.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace SakilaApp.Controllers
 {
     // MODIFICACIÓN: Nuevo controlador para ejecutar y demostrar los 5 retos de consulta LINQ seleccionados.
     // Cada consulta se ejecuta y se pasa a la vista de manera interactiva con parámetros de entrada.
+    [Authorize(Roles="Administrator")]
     public class QueriesController : Controller
     {
         private readonly SakilaContext _context;

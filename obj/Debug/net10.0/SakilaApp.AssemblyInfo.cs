@@ -11,10 +11,11 @@ using System;
 using System.Reflection;
 
 [assembly: Microsoft.AspNetCore.Identity.UI.UIFrameworkAttribute("Bootstrap5")]
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("c2127b35-a5e6-4f57-a445-0e6d4384e387")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("SakilaApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+20dd032948a5c8aa6d3b79fd14bfcd9a27b0699b")]
 [assembly: System.Reflection.AssemblyProductAttribute("SakilaApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SakilaApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

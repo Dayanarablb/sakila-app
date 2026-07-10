@@ -403,3 +403,8 @@ C:\Users\HP\Desktop\6to\Desarrollo Web Integracion Tecnologias\Taller2\SakilaApp
 C:\Users\HP\Desktop\6to\Desarrollo Web Integracion Tecnologias\Taller2\SakilaApp\obj\Debug\net10.0\compressed\nezrqnk58p-{0}-muycvpuwrr-muycvpuwrr.gz
 C:\Users\HP\Desktop\6to\Desarrollo Web Integracion Tecnologias\Taller2\SakilaApp\obj\Debug\net10.0\compressed\v0zgfp0y55-{0}-87fc7y1x7t-87fc7y1x7t.gz
 C:\Users\HP\Desktop\6to\Desarrollo Web Integracion Tecnologias\Taller2\SakilaApp\obj\Debug\net10.0\compressed\yfc7ypekbg-{0}-mlv21k5csn-mlv21k5csn.gz
+C:\Users\HP\Desktop\6to\Desarrollo Web Integracion Tecnologias\Taller2\SakilaApp\obj\Debug\net10.0\SakilaApp.sourcelink.json
+C:\Users\HP\Desktop\6to\Desarrollo Web Integracion Tecnologias\Taller2\SakilaApp\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.Google.dll
+C:\Users\HP\Desktop\6to\Desarrollo Web Integracion Tecnologias\Taller2\SakilaApp\bin\Debug\net10.0\BouncyCastle.Cryptography.dll
+C:\Users\HP\Desktop\6to\Desarrollo Web Integracion Tecnologias\Taller2\SakilaApp\bin\Debug\net10.0\MailKit.dll
+C:\Users\HP\Desktop\6to\Desarrollo Web Integracion Tecnologias\Taller2\SakilaApp\bin\Debug\net10.0\MimeKit.dll

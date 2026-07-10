@@ -20,24 +20,32 @@ namespace SakilaApp.Controllers
         {
             _context = context;
         }
+        /* public async Task<IActionResult> Index()
+         {
+             var peliculas = await _context.Films
+             .OrderBy(f => f.Title) //Ordenando Alfabeticamente de la A a la Z
+             .Take(10) //Limito el resultado a los primeros 10 registros
+             .ToListAsync(); //Ejecuto la consulta en PostGreSQL de forma asincronica
 
-        /*public async Task<IActionResult> Index(string? buscar)
+             return View(peliculas);
+         }*/
+
+        public async Task<IActionResult> Index()
         {
-            //conexion con la base de datos de una consulta que s eva a dar
-            var consulta = _context.Films.AsQueryable();//una consulta que esta en proceso
-
-            if (!string.IsNullOrWhiteSpace(buscar))//validacion enviado en blanco - comanods propios de .net
-            {
-                consulta = consulta.Where(f => f.Title.Contains(buscar));
-            }
-
-            var peliculas = await consulta 
-                .OrderBy(f => f.Title)
+            // Ejercicio 35: Mostrar las 5 películas de categoría Comedy en las que participe un actor cuyo apellido empiece con B.
+            // Nota: Cruce de 4 tablas (Film + FilmCategory + Category + FilmActor + Actor)
+            var ex35 = await _context.Films
+                .Join(_context.FilmCategories, f => f.FilmId, fc => fc.FilmId, (f, fc) => new { f, fc })
+                .Join(_context.Categories, t1 => t1.fc.CategoryId, c => c.CategoryId, (t1, c) => new { t1.f, c })
+                .Join(_context.FilmActors, t2 => t2.f.FilmId, fa => fa.FilmId, (t2, fa) => new { t2.f, t2.c, fa })
+                .Join(_context.Actors, t3 => t3.fa.ActorId, a => a.ActorId, (t3, a) => new { t3.f, t3.c, a })
+                .Where(x => x.c.Name == "Comedy" && x.a.LastName.ToUpper().StartsWith("B"))
+                .Select(x => x.f)
+                .Distinct()
+                .Take(5)
                 .ToListAsync();
-
-            ViewBag.Buscar = buscar; //Bag de maleta, todo lo que esta en buscar que es lo que retorna, se guarda en el buscador
-            return View(peliculas);
-        }*/
+            return View(ex35);
+        }
 
         /*public async Task<IActionResult> Index(string? buscar, int? duracionMinima)
         {
@@ -62,7 +70,7 @@ namespace SakilaApp.Controllers
 
             return View(peliculas);
         }*/
-        public async Task<IActionResult> Index(
+        /*public async Task<IActionResult> Index(
             string? buscar,
             int? duracionMinima,
             int pagina = 1)
@@ -95,7 +103,7 @@ namespace SakilaApp.Controllers
             ViewBag.TotalPaginas = (int)Math.Ceiling(totalRegistros / (double)tamanioPagina);
 
             return View(peliculas);
-        }
+        }*/
 
         /*public async Task<IActionResult> Index()
         {
