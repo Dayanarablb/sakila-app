@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SakilaApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+20dd032948a5c8aa6d3b79fd14bfcd9a27b0699b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e5ef408695b3b1f4e38ab5e364744ce9349bf55e")]
 [assembly: System.Reflection.AssemblyProductAttribute("SakilaApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SakilaApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -4,6 +4,8 @@ using SakilaApp.Data;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using SakilaApp.Services;
 using SakilaApp.Settings;
+using SakilaApp.Services.Payments;
+using SakilaApp.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -41,7 +43,30 @@ builder.Services
         options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"]!;
     });
 
+    builder.Services.Configure<PayPhoneSettings>(
+    builder.Configuration.GetSection("PayPhone"));
+builder.Services.AddHttpClient<PayPhoneApiLinkService>();
+
+builder.Services.Configure<PayPalSettings>(
+    builder.Configuration.GetSection("PayPal"));
+
+builder.Services.AddHttpClient<PayPalService>();
+
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+    try
+    {
+        await IdentitySeeder.SeedAsync(services);
+    }
+    catch (Exception ex)
+    {
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "An error occurred seeding the DB.");
+    }
+}
 
 if (!app.Environment.IsDevelopment())
 {
